@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MyMeal">
+<meta name="theme-color" content="#edc4ce">
+<title>MyMeal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8f1;color:#503b40;font-family:Arial,sans-serif}
+header{background:#edc4ce;padding:25px}
+h1{font-family:Georgia;font-size:34px;margin:0}
+h2{font-size:21px}
+main{max-width:650px;margin:auto;padding:16px 16px 100px}
+.card{background:white;border:1px solid #eadbd7;border-radius:18px;padding:18px;margin:12px 0}
+.hero{background:#f1dfd1;border-radius:18px;padding:20px}
+button{background:#99586c;color:white;border:0;border-radius:12px;padding:12px;font-size:15px;cursor:pointer;margin:3px}
+input{width:100%;padding:13px;border:1px solid #dbc3c7;border-radius:10px;font-size:16px;margin:8px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom));border-top:1px solid #eadbd7}
+nav button{background:#f7e4e9;color:#754858;font-size:12px;flex:1;max-width:150px;padding:12px 3px}
+small{color:#80656b}
+.tag{display:inline-block;background:#f5e2e7;padding:8px;border-radius:20px;margin:4px}
+.tag button{padding:3px 7px}
+progress{width:100%;accent-color:#b9768e}
+details{margin-top:12px}
+summary{cursor:pointer;color:#99586c}
+p{line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+<h1>MyMeal ♡</h1>
+<p>Bien manger, sans trop dépenser 🌸</p>
+</header>
+<main id="app"></main>
+<nav>
+<button onclick="show('home')">🏠<br>Accueil</button>
+<button onclick="show('plan')">📅<br>Planning</button>
+<button onclick="show('fridge')">🥕<br>Mon frigo</button>
+<button onclick="show('recipes')">🍲<br>Recettes</button>
+</nav>
+<script>
+const recipes=[
+["Riz aux lentilles","🍚",0.75,25,["riz","lentilles","oignon","huile"],"Cuire le riz et les lentilles. Faire revenir l'oignon puis mélanger."],
+["Pâtes à la tomate","🍝",0.65,20,["pâtes","tomate","oignon"],"Cuire les pâtes. Faire mijoter la tomate et l'oignon puis mélanger."],
+["Omelette aux pommes de terre","🍳",0.95,25,["œufs","pommes de terre","huile"],"Cuire les pommes de terre en dés puis ajouter les œufs battus et cuire à cœur."],
+["Couscous aux pois chiches","🥘",0.90,20,["semoule","pois chiches","carotte"],"Cuire les légumes et les pois chiches. Préparer la semoule et servir."],
+["Poulet halal et riz","🍗",1.80,30,["poulet halal","riz","oignon"],"Faire revenir l'oignon et le poulet. Cuire le poulet à cœur et servir avec le riz."],
+["Salade de thon","🥗",1.25,15,["thon","tomate","riz"],"Cuire le riz, refroidir rapidement et ajouter le thon et la tomate."],
+["Soupe de lentilles","🍲",0.70,30,["lentilles","carotte","oignon"],"Couvrir les ingrédients d'eau et laisser mijoter jusqu'à cuisson."],
+["Pommes de terre aux pois chiches","🥔",0.85,25,["pommes de terre","pois chiches","oignon"],"Cuire les pommes de terre puis faire revenir avec les pois chiches."],
+["Riz sauté aux œufs","🍛",0.85,20,["riz","œufs","carotte"],"Faire revenir la carotte, ajouter le riz cuit et les œufs. Bien cuire."],
+["Pâtes au thon","🍝",1.20,20,["pâtes","thon","tomate"],"Cuire les pâtes et mélanger avec le thon et la sauce tomate chaude."],
+["Galettes de lentilles","🧆",0.80,30,["lentilles","œufs","oignon"],"Écraser les lentilles cuites, ajouter l'œuf et l'oignon puis cuire les galettes."],
+["Semoule aux légumes","🥕",0.65,20,["semoule","carotte","oignon"],"Faire revenir les légumes et mélanger avec la semoule préparée."]
+];
+let data={budget:70,spent:0,fridge:[],plan:[]};
+try{
+data={...data,...JSON.parse(localStorage.getItem("mymeal")||"{}")};
+}catch(e){}
+const app=document.getElementById("app");
+const money=n=>Number(n).toFixed(2).replace(".",",")+" €";
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const normalize=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+const has=s=>data.fridge.some(x=>normalize(x)===normalize(s));
+function save(){
+try{localStorage.setItem("mymeal",JSON.stringify(data))}catch(e){}
+}
+function generate(){
+let pool=recipes.map((r,i)=>i).filter(i=>recipes[i][2]<=Math.max(0.65,data.budget/30.44/2-0.2));
+if(!pool.length)pool=[1,11];
+let offset=Math.floor(Math.random()*pool.length);
+data.plan=Array.from({length:14},(_,i)=>pool[(i+offset)%pool.length]);
+save();
+}
+if(!data.plan.length)generate();
+function card(i){
+let r=recipes[i];
+return `<div class="card"><h3>${r[1]} ${r[0]}</h3><small>${r[3]} min · ${money(r[2])} par portion</small><p>${r[4].filter(has).length}/${r[4].length} ingrédients disponibles</p><details><summary>Voir la recette</summary><p>${r[4].map(x=>(has(x)?"✓ ":"○ ")+x).join("<br>")}</p><p>${r[5]}</p></details></div>`;
+}
+function show(page,match=false){
+window.scrollTo(0,0);
+if(page==="home"){
+app.innerHTML=`<div class="hero"><h2>Bienvenue dans MyMeal 🌷</h2><p>Mes repas halal et économiques.</p></div><div class="card"><h2>Mon budget mensuel</h2><h1>${money(data.budget-data.spent)}</h1><p>Budget restant</p><progress max="${data.budget}" value="${data.spent}"></progress><p>Dépensé : ${money(data.spent)}</p><label>Budget mensuel (€)</label><input id="budget" type="number" min="1" value="${data.budget}"><label>Total dépensé (€)</label><input id="spent" type="number" min="0" value="${data.spent}"><button onclick="updateBudget()">Enregistrer</button></div><button onclick="show('plan')">Voir mon planning</button><button onclick="show('fridge')">Gérer mon frigo</button><h2>Recettes économiques</h2>${card(1)}${card(6)}`;
+}
+if(page==="plan"){
+let total=data.plan.reduce((sum,i)=>sum+recipes[i][2],0);
+app.innerHTML=`<h2>Mon planning de la semaine</h2><div class="card"><h2>${money(total)}</h2><p>Estimation pour 14 repas principaux.</p><small>Budget hebdomadaire moyen : ${money(data.budget*7/30.44)}</small><p><button onclick="generate();show('plan')">Générer un nouveau menu</button></p></div>`;
+["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"].forEach((day,i)=>{
+app.innerHTML+=`<div class="card"><h3>${day}</h3><p>☀️ Midi : ${recipes[data.plan[i*2]][0]}</p><p>🌙 Soir : ${recipes[data.plan[i*2+1]][0]}</p></div>`;
+});
+app.innerHTML+="<small>Les prix sont estimatifs. Prévoir aussi les petits-déjeuners, fruits et autres besoins alimentaires.</small>";
+}
+if(page==="fridge"){
+app.innerHTML=`<h2>Mon frigo 🥕</h2><div class="card"><p>Ajoute les ingrédients que tu as chez toi.</p><input id="food" placeholder="Ex : riz, œufs, tomate"><button onclick="addFood()">Ajouter</button></div><div class="card"><h3>Mes ingrédients</h3>${data.fridge.map((x,i)=>`<span class="tag">${safe(x)} <button onclick="removeFood(${i})">×</button></span>`).join("")||"Ton frigo est encore vide."}</div><button onclick="show('recipes',true)">Que puis-je cuisiner ?</button>`;
+}
+if(page==="recipes"){
+let ids=recipes.map((r,i)=>i);
+if(match){
+ids=ids.filter(i=>recipes[i][4].some(has)).sort((a,b)=>recipes[b][4].filter(has).length/recipes[b][4].length-recipes[a][4].filter(has).length/recipes[a][4].length);
+}else{
+ids.sort((a,b)=>recipes[a][2]-recipes[b][2]);
+}
+app.innerHTML=`<h2>Mes recettes 🍲</h2><button onclick="show('recipes')">Toutes</button><button onclick="show('recipes',true)">Avec mon frigo</button>${ids.map(card).join("")||"<div class='card'>Aucune recette correspondante. Ajoute des ingrédients dans ton frigo.</div>"}<p><small>Vérifie la certification halal des produits concernés. Prix indicatifs.</small></p>`;
+}
+}
+function updateBudget(){
+let b=Number(document.getElementById("budget").value);
+let s=Number(document.getElementById("spent").value);
+if(b>0&&s>=0){data.budget=b;data.spent=s;save();show("home")}
+}
+function addFood(){
+document.getElementById("food").value.split(",").map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!has(x))data.fridge.push(x)});
+save();show("fridge");
+}
+function removeFood(i){
+data.fridge.splice(i,1);save();show("fridge");
+}
+show("home");
+</script>
+</body>
+</html>
