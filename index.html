@@ -5,107 +5,158 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="MyMeal">
+<meta name="apple-mobile-web-app-title" content="My Ali">
 <meta name="theme-color" content="#edc4ce">
-<title>MyMeal</title>
+<title>My Ali</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff8f1;color:#503b40;font-family:Arial,sans-serif}
-header{background:#edc4ce;padding:25px}
-h1{font-family:Georgia;font-size:34px;margin:0}
-h2{font-size:21px}
-main{max-width:650px;margin:auto;padding:16px 16px 100px}
-.card{background:white;border:1px solid #eadbd7;border-radius:18px;padding:18px;margin:12px 0}
-.hero{background:#f1dfd1;border-radius:18px;padding:20px}
-button{background:#99586c;color:white;border:0;border-radius:12px;padding:12px;font-size:15px;cursor:pointer;margin:3px}
-input{width:100%;padding:13px;border:1px solid #dbc3c7;border-radius:10px;font-size:16px;margin:8px 0}
+header{background:#edc4ce;padding:28px 20px}
+h1{font-family:Georgia;font-size:36px;margin:0}
+h2{font-size:22px}
+h3{margin:8px 0}
+main{max-width:750px;margin:auto;padding:16px 16px 110px}
+.card{background:white;border:1px solid #eadbd7;border-radius:20px;padding:18px;margin:12px 0}
+.hero{background:#f1dfd1;border-radius:20px;padding:22px}
+button{background:#99586c;color:white;border:0;border-radius:12px;padding:12px;font-size:14px;cursor:pointer;margin:3px}
+button.light{background:#f4dce4;color:#754858}
+button:disabled{opacity:.5}
+input,textarea,select{width:100%;padding:13px;border:1px solid #dbc3c7;border-radius:12px;font-size:16px;margin:8px 0;background:white;color:#503b40}
 nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom));border-top:1px solid #eadbd7}
-nav button{background:#f7e4e9;color:#754858;font-size:12px;flex:1;max-width:150px;padding:12px 3px}
-small{color:#80656b}
+nav button{background:#f7e4e9;color:#754858;font-size:10px;flex:1;max-width:140px;padding:10px 2px}
+small{color:#80656b;line-height:1.5}
 .tag{display:inline-block;background:#f5e2e7;padding:8px;border-radius:20px;margin:4px}
 .tag button{padding:3px 7px}
 progress{width:100%;accent-color:#b9768e}
 details{margin-top:12px}
 summary{cursor:pointer;color:#99586c}
 p{line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:white;color:#754858;border:1px solid #eadbd7;padding:20px;text-align:left;min-height:90px}
+.emoji{font-size:32px}
+.price{font-size:25px;font-weight:bold;color:#99586c}
+a{color:#99586c}
+label{font-weight:bold;font-size:14px}
 </style>
 </head>
 <body>
 <header>
-<h1>MyMeal ♡</h1>
+<h1>My Ali ♡</h1>
 <p>Bien manger, sans trop dépenser 🌸</p>
+<small>Halal · Mulhouse · Mon quotidien</small>
 </header>
 <main id="app"></main>
 <nav>
 <button onclick="show('home')">🏠<br>Accueil</button>
-<button onclick="show('plan')">📅<br>Planning</button>
-<button onclick="show('fridge')">🥕<br>Mon frigo</button>
+<button onclick="show('plan')">📅<br>Menus</button>
 <button onclick="show('recipes')">🍲<br>Recettes</button>
+<button onclick="show('fridge')">🥕<br>Frigo</button>
+<button onclick="show('shop')">🛒<br>Courses</button>
+<button onclick="show('prices')">🏪<br>Prix</button>
 </nav>
 <script>
-const recipes=[
-["Riz aux lentilles","🍚",0.75,25,["riz","lentilles","oignon","huile"],"Cuire le riz et les lentilles. Faire revenir l'oignon puis mélanger."],
-["Pâtes à la tomate","🍝",0.65,20,["pâtes","tomate","oignon"],"Cuire les pâtes. Faire mijoter la tomate et l'oignon puis mélanger."],
-["Omelette aux pommes de terre","🍳",0.95,25,["œufs","pommes de terre","huile"],"Cuire les pommes de terre en dés puis ajouter les œufs battus et cuire à cœur."],
-["Couscous aux pois chiches","🥘",0.90,20,["semoule","pois chiches","carotte"],"Cuire les légumes et les pois chiches. Préparer la semoule et servir."],
-["Poulet halal et riz","🍗",1.80,30,["poulet halal","riz","oignon"],"Faire revenir l'oignon et le poulet. Cuire le poulet à cœur et servir avec le riz."],
-["Salade de thon","🥗",1.25,15,["thon","tomate","riz"],"Cuire le riz, refroidir rapidement et ajouter le thon et la tomate."],
-["Soupe de lentilles","🍲",0.70,30,["lentilles","carotte","oignon"],"Couvrir les ingrédients d'eau et laisser mijoter jusqu'à cuisson."],
-["Pommes de terre aux pois chiches","🥔",0.85,25,["pommes de terre","pois chiches","oignon"],"Cuire les pommes de terre puis faire revenir avec les pois chiches."],
-["Riz sauté aux œufs","🍛",0.85,20,["riz","œufs","carotte"],"Faire revenir la carotte, ajouter le riz cuit et les œufs. Bien cuire."],
-["Pâtes au thon","🍝",1.20,20,["pâtes","thon","tomate"],"Cuire les pâtes et mélanger avec le thon et la sauce tomate chaude."],
-["Galettes de lentilles","🧆",0.80,30,["lentilles","œufs","oignon"],"Écraser les lentilles cuites, ajouter l'œuf et l'oignon puis cuire les galettes."],
-["Semoule aux légumes","🥕",0.65,20,["semoule","carotte","oignon"],"Faire revenir les légumes et mélanger avec la semoule préparée."]
+const base=[
+["Riz aux lentilles","🍚",0.75,25,"riz:80 g,lentilles:70 g,oignon:1,huile:1 c. soupe","Cuire le riz et les lentilles. Faire revenir l'oignon puis mélanger."],
+["Pâtes à la tomate","🍝",0.65,20,"pâtes:100 g,tomate:150 g,oignon:1","Cuire les pâtes et faire mijoter les tomates avec l'oignon."],
+["Omelette aux pommes de terre","🍳",0.95,25,"œufs:2,pommes de terre:200 g,huile:1 c. soupe","Cuire les pommes de terre puis ajouter les œufs battus et cuire à cœur."],
+["Couscous végétarien","🥘",0.90,25,"semoule:80 g,pois chiches:120 g,carotte:1,oignon:1","Cuire les légumes et les pois chiches. Préparer la semoule."],
+["Poulet halal et riz","🍗",1.80,30,"poulet halal:150 g,riz:80 g,oignon:1","Cuire le poulet à cœur avec l'oignon et servir avec le riz."],
+["Salade de thon","🥗",1.25,20,"thon:100 g,tomate:1,riz:80 g","Cuire le riz, refroidir rapidement et ajouter le thon et la tomate."],
+["Soupe de lentilles","🍲",0.70,30,"lentilles:80 g,carotte:1,oignon:1","Couvrir d'eau et laisser mijoter jusqu'à cuisson."],
+["Pommes de terre aux pois chiches","🥔",0.85,25,"pommes de terre:200 g,pois chiches:120 g,oignon:1","Cuire les pommes de terre puis faire revenir avec les pois chiches."],
+["Riz sauté aux œufs","🍛",0.85,20,"riz:80 g,œufs:2,carotte:1","Faire revenir la carotte, ajouter le riz cuit et les œufs. Bien cuire."],
+["Pâtes au thon","🍝",1.20,20,"pâtes:100 g,thon:100 g,tomate:150 g","Cuire les pâtes et mélanger avec le thon et la tomate."],
+["Galettes de lentilles","🧆",0.80,30,"lentilles:80 g,œufs:1,oignon:1","Écraser les lentilles cuites, ajouter l'œuf et former des galettes. Cuire."],
+["Semoule aux légumes","🥕",0.65,20,"semoule:80 g,carotte:1,oignon:1","Faire revenir les légumes et mélanger avec la semoule."],
+["Poulet au curry","🍛",2.10,30,"poulet halal:150 g,riz:80 g,lait de coco:100 ml,curry:1 c. café","Cuire le poulet avec le curry et le lait de coco. Servir avec du riz."],
+["Pilao au poulet","🍗",1.90,40,"riz:100 g,poulet halal:150 g,oignon:1,épices:1 c. café","Faire revenir le poulet et l'oignon. Ajouter le riz, les épices et l'eau. Cuire à cœur."],
+["Mataba","🌿",1.60,90,"feuilles de manioc préparées:200 g,lait de coco:150 ml,oignon:1","Utiliser des feuilles préparées pour la consommation et respecter impérativement les instructions de cuisson du fabricant."],
+["Mkatra foutra","🫓",0.55,25,"farine:100 g,lait de coco:80 ml,levure:3 g","Mélanger, laisser lever puis cuire à la poêle."],
+["Pancakes banane","🥞",0.70,15,"banane:1,œufs:1,farine:60 g","Écraser la banane, mélanger avec l'œuf et la farine puis cuire."],
+["Porridge","🥣",0.50,10,"flocons d'avoine:50 g,lait:200 ml","Chauffer le lait et les flocons en remuant."],
+["Riz au lait de coco","🥥",0.90,25,"riz:80 g,lait de coco:100 ml","Cuire le riz avec le lait de coco et un peu d'eau."],
+["Chakchouka","🍳",1.15,25,"œufs:2,tomate:200 g,oignon:1","Faire mijoter les tomates et l'oignon. Ajouter les œufs et cuire."],
+["Salade de pois chiches","🥗",0.95,10,"pois chiches:150 g,tomate:1,huile:1 c. soupe","Égoutter les pois chiches et mélanger avec la tomate et l'huile."],
+["Purée maison","🥔",0.65,25,"pommes de terre:250 g,lait:50 ml","Cuire les pommes de terre et les écraser avec le lait."],
+["Pâtes au poulet","🍝",1.90,25,"pâtes:100 g,poulet halal:150 g,crème:50 ml","Cuire le poulet à cœur, ajouter la crème puis les pâtes cuites."],
+["Haricots rouges au riz","🍚",0.85,25,"haricots rouges cuits:150 g,riz:80 g,oignon:1","Faire revenir l'oignon et les haricots déjà cuits. Servir avec le riz."],
+["Carottes et lentilles","🥕",0.80,30,"carotte:2,lentilles:80 g,oignon:1","Faire mijoter les ingrédients jusqu'à cuisson complète."],
+["Sandwich au thon","🥪",1.30,10,"pain:100 g,thon:100 g,tomate:1","Garnir le pain avec le thon et la tomate."],
+["Crêpes maison","🥞",0.65,20,"farine:80 g,lait:150 ml,œufs:1","Mélanger les ingrédients et cuire à la poêle."],
+["Bananes au lait de coco","🍌",0.95,20,"banane:2,lait de coco:100 ml","Faire mijoter les bananes dans le lait de coco."],
+["Riz aux légumes","🍚",0.75,25,"riz:80 g,carotte:1,oignon:1","Cuire le riz et faire revenir les légumes puis mélanger."],
+["Soupe de pommes de terre","🍲",0.70,30,"pommes de terre:200 g,carotte:1,oignon:1","Cuire les légumes dans l'eau puis mixer."]
 ];
-let data={budget:70,spent:0,fridge:[],plan:[]};
+
+let data={budget:70,spent:0,fridge:[],plan:[],custom:[],basket:{},servings:1};
 try{
 data={...data,...JSON.parse(localStorage.getItem("mymeal")||"{}")};
 }catch(e){}
+
 const app=document.getElementById("app");
+const recipes=()=>base.concat(data.custom);
 const money=n=>Number(n).toFixed(2).replace(".",",")+" €";
-const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const normalize=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
-const has=s=>data.fridge.some(x=>normalize(x)===normalize(s));
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ingredients=r=>r[4].split(",").map(x=>x.trim()).filter(Boolean);
+const nameOf=x=>x.split(":")[0].trim();
+const has=x=>data.fridge.some(y=>norm(y)===norm(nameOf(x)));
 function save(){
 try{localStorage.setItem("mymeal",JSON.stringify(data))}catch(e){}
 }
 function generate(){
-let pool=recipes.map((r,i)=>i).filter(i=>recipes[i][2]<=Math.max(0.65,data.budget/30.44/2-0.2));
-if(!pool.length)pool=[1,11];
-let offset=Math.floor(Math.random()*pool.length);
-data.plan=Array.from({length:14},(_,i)=>pool[(i+offset)%pool.length]);
+let all=recipes();
+let limit=data.budget/30.44/2-.20;
+let pool=all.map((r,i)=>i).filter(i=>all[i][2]<=limit&&i!==15&&i!==16&&i!==17&&i!==26&&i!==27);
+if(!pool.length)pool=[1,6,11];
+data.plan=Array.from({length:14},()=>pool[Math.floor(Math.random()*pool.length)]);
 save();
 }
-if(!data.plan.length)generate();
+if(data.plan.length!==14||data.plan.some(i=>!recipes()[i]))generate();
+
 function card(i){
-let r=recipes[i];
-return `<div class="card"><h3>${r[1]} ${r[0]}</h3><small>${r[3]} min · ${money(r[2])} par portion</small><p>${r[4].filter(has).length}/${r[4].length} ingrédients disponibles</p><details><summary>Voir la recette</summary><p>${r[4].map(x=>(has(x)?"✓ ":"○ ")+x).join("<br>")}</p><p>${r[5]}</p></details></div>`;
+let r=recipes()[i];
+let ing=ingredients(r);
+return `<div class="card"><span class="emoji">${safe(r[1])}</span><h3>${safe(r[0])}</h3><small>${r[3]} min · ${money(r[2])} estimés par portion</small><p>${ing.filter(has).length}/${ing.length} ingrédients disponibles</p><details><summary>Voir la recette</summary><p>${ing.map(x=>(has(x)?"✓ ":"○ ")+safe(x)).join("<br>")}</p><p>${safe(r[5])}</p></details><button class="light" onclick="addRecipe(${i})">Ajouter aux courses</button></div>`;
 }
 function show(page,match=false){
 window.scrollTo(0,0);
 if(page==="home"){
-app.innerHTML=`<div class="hero"><h2>Bienvenue dans MyMeal 🌷</h2><p>Mes repas halal et économiques.</p></div><div class="card"><h2>Mon budget mensuel</h2><h1>${money(data.budget-data.spent)}</h1><p>Budget restant</p><progress max="${data.budget}" value="${data.spent}"></progress><p>Dépensé : ${money(data.spent)}</p><label>Budget mensuel (€)</label><input id="budget" type="number" min="1" value="${data.budget}"><label>Total dépensé (€)</label><input id="spent" type="number" min="0" value="${data.spent}"><button onclick="updateBudget()">Enregistrer</button></div><button onclick="show('plan')">Voir mon planning</button><button onclick="show('fridge')">Gérer mon frigo</button><h2>Recettes économiques</h2>${card(1)}${card(6)}`;
+app.innerHTML=`<div class="hero"><h2>Bienvenue dans My Ali 🌷</h2><p>Mon assistant cuisine et courses.</p><small>Mon budget mensuel</small><div class="price">${money(data.budget-data.spent)}</div><p>Restants sur ${money(data.budget)}</p><progress max="${data.budget}" value="${data.spent}"></progress></div><div class="grid" style="margin-top:14px"><button class="tile" onclick="show('plan')">📅<h3>Mes menus</h3></button><button class="tile" onclick="show('recipes')">🍲<h3>Mes recettes</h3></button><button class="tile" onclick="show('fridge')">🥕<h3>Mon frigo</h3></button><button class="tile" onclick="show('shop')">🛒<h3>Mes courses</h3></button><button class="tile" onclick="show('prices')">🏪<h3>Supermarchés</h3></button><button class="tile" onclick="show('budget')">💰<h3>Mon budget</h3></button></div><h2>Mes idées du jour</h2>${card(12)}${card(1)}`;
+}
+if(page==="budget"){
+app.innerHTML=`<h2>Mon budget</h2><div class="card"><div class="price">${money(data.budget-data.spent)}</div><p>Budget restant</p><label>Budget mensuel (€)</label><input id="budget" type="number" min="1" value="${data.budget}"><label>Total dépensé (€)</label><input id="spent" type="number" min="0" value="${data.spent}"><button onclick="updateBudget()">Enregistrer</button></div>`;
 }
 if(page==="plan"){
-let total=data.plan.reduce((sum,i)=>sum+recipes[i][2],0);
-app.innerHTML=`<h2>Mon planning de la semaine</h2><div class="card"><h2>${money(total)}</h2><p>Estimation pour 14 repas principaux.</p><small>Budget hebdomadaire moyen : ${money(data.budget*7/30.44)}</small><p><button onclick="generate();show('plan')">Générer un nouveau menu</button></p></div>`;
+let total=data.plan.reduce((sum,i)=>sum+recipes()[i][2],0)*data.servings;
+app.innerHTML=`<h2>Mes menus de la semaine</h2><div class="card"><div class="price">${money(total)}</div><p>Estimation pour 14 repas principaux.</p><label>Nombre de personnes</label><input type="number" min="1" max="20" value="${data.servings}" onchange="setServings(this.value)"><button onclick="generate();show('plan')">Nouveau planning</button><button onclick="planBasket()">Générer mes courses</button></div>`;
 ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"].forEach((day,i)=>{
-app.innerHTML+=`<div class="card"><h3>${day}</h3><p>☀️ Midi : ${recipes[data.plan[i*2]][0]}</p><p>🌙 Soir : ${recipes[data.plan[i*2+1]][0]}</p></div>`;
+app.innerHTML+=`<div class="card"><h3>${day}</h3><p>☀️ Midi : ${safe(recipes()[data.plan[i*2]][0])}</p><p>🌙 Soir : ${safe(recipes()[data.plan[i*2+1]][0])}</p></div>`;
 });
-app.innerHTML+="<small>Les prix sont estimatifs. Prévoir aussi les petits-déjeuners, fruits et autres besoins alimentaires.</small>";
+app.innerHTML+="<small>Les prix des recettes sont des estimations. Les petits-déjeuners, fruits et autres besoins alimentaires ne sont pas inclus.</small>";
 }
 if(page==="fridge"){
-app.innerHTML=`<h2>Mon frigo 🥕</h2><div class="card"><p>Ajoute les ingrédients que tu as chez toi.</p><input id="food" placeholder="Ex : riz, œufs, tomate"><button onclick="addFood()">Ajouter</button></div><div class="card"><h3>Mes ingrédients</h3>${data.fridge.map((x,i)=>`<span class="tag">${safe(x)} <button onclick="removeFood(${i})">×</button></span>`).join("")||"Ton frigo est encore vide."}</div><button onclick="show('recipes',true)">Que puis-je cuisiner ?</button>`;
+app.innerHTML=`<h2>Mon frigo 🥕</h2><div class="card"><input id="food" placeholder="Riz, œufs, tomate..."><button onclick="addFood()">Ajouter</button></div><div class="card">${data.fridge.map((x,i)=>`<span class="tag">${safe(x)} <button onclick="removeFood(${i})">×</button></span>`).join("")||"Ton frigo est vide."}</div><button onclick="show('recipes',true)">Que puis-je cuisiner ?</button><small><p>Les ingrédients du frigo sont considérés comme disponibles, sans vérification des quantités.</p></small>`;
 }
 if(page==="recipes"){
-let ids=recipes.map((r,i)=>i);
-if(match){
-ids=ids.filter(i=>recipes[i][4].some(has)).sort((a,b)=>recipes[b][4].filter(has).length/recipes[b][4].length-recipes[a][4].filter(has).length/recipes[a][4].length);
-}else{
-ids.sort((a,b)=>recipes[a][2]-recipes[b][2]);
+let ids=recipes().map((r,i)=>i);
+if(match)ids=ids.filter(i=>ingredients(recipes()[i]).some(has)).sort((a,b)=>ingredients(recipes()[b]).filter(has).length-ingredients(recipes()[a]).filter(has).length);
+app.innerHTML=`<h2>Mes recettes (${recipes().length})</h2><button onclick="show('recipes')">Toutes</button><button onclick="show('recipes',true)">Avec mon frigo</button><button onclick="show('new')">+ Ma recette</button><input id="filter" placeholder="Rechercher une recette" oninput="filterRecipes(this.value)"><div id="recipeList">${ids.map(card).join("")||"Aucune recette correspondante."}</div>`;
 }
-app.innerHTML=`<h2>Mes recettes 🍲</h2><button onclick="show('recipes')">Toutes</button><button onclick="show('recipes',true)">Avec mon frigo</button>${ids.map(card).join("")||"<div class='card'>Aucune recette correspondante. Ajoute des ingrédients dans ton frigo.</div>"}<p><small>Vérifie la certification halal des produits concernés. Prix indicatifs.</small></p>`;
+if(page==="new"){
+app.innerHTML=`<h2>Créer ma recette</h2><div class="card"><label>Nom du plat</label><input id="rn"><label>Prix estimé par portion (€)</label><input id="rc" type="number" min="0" step="0.01"><label>Durée en minutes</label><input id="rt" type="number" min="1"><label>Ingrédients et quantités</label><textarea id="ri" placeholder="riz:80 g, poulet halal:150 g"></textarea><label>Préparation</label><textarea id="rp"></textarea><button onclick="newRecipe()">Enregistrer ma recette</button></div>`;
 }
+if(page==="shop"){
+let keys=Object.keys(data.basket);
+app.innerHTML=`<h2>Ma liste de courses 🛒</h2><div class="card"><button onclick="planBasket()">Depuis mes menus</button><input id="item" placeholder="Ajouter un produit"><button onclick="addItem()">Ajouter</button></div><div class="card">${keys.map((k,i)=>`<p><input style="width:auto" type="checkbox" ${data.basket[k].done?"checked":""} onchange="toggleItem(${i})"> ${safe(k)} <small>${safe(data.basket[k].qty.join(" + "))}</small><button class="light" onclick="searchItem(${i})">Prix</button><button class="light" onclick="deleteItem(${i})">×</button></p>`).join("")||"Aucun produit."}</div><button onclick="show('prices')">Comparer les magasins</button><button class="light" onclick="clearBasket()">Vider la liste</button>`;
+}
+if(page==="prices"){
+app.innerHTML=`<h2>Supermarchés de Mulhouse</h2><div class="card"><h3>Recherche automatique</h3><p>Lidl · Leclerc · Aldi · Carrefour · Auchan · Intermarché</p><input id="query" placeholder="Ex : lait, riz, pâtes ou code-barres"><button id="searchBtn" onclick="searchPrices()">Rechercher les prix</button><p><small>Les relevés proviennent d'Open Prices. Ils ne représentent pas nécessairement les prix actuels en rayon.</small></p></div><div id="results"></div><div class="card"><h3>Mon panier prévisionnel</h3><div id="estimate"></div><button class="light" onclick="resetEstimate()">Réinitialiser</button></div><small>Source : <a href="https://prices.openfoodfacts.org/" target="_blank">Open Prices / Open Food Facts</a> · Données ouvertes ODbL.</small>`;
+renderEstimate();
+}
+}
+function setServings(v){
+data.servings=Math.max(1,Math.min(20,Number(v)||1));save();show("plan");
 }
 function updateBudget(){
 let b=Number(document.getElementById("budget").value);
@@ -119,7 +170,136 @@ save();show("fridge");
 function removeFood(i){
 data.fridge.splice(i,1);save();show("fridge");
 }
+function filterRecipes(q){
+document.getElementById("recipeList").innerHTML=recipes().map((r,i)=>norm(r[0]).includes(norm(q))?card(i):"").join("");
+}
+function newRecipe(){
+let n=document.getElementById("rn").value.trim();
+let c=Number(document.getElementById("rc").value);
+let t=Number(document.getElementById("rt").value);
+let i=document.getElementById("ri").value.trim();
+let p=document.getElementById("rp").value.trim();
+if(!n||!i||!p||c<0||t<=0){alert("Complète les informations.");return}
+data.custom.push([n,"🍽️",c,t,i,p]);save();show("recipes");
+}
+function putItem(x,m=1){
+let k=nameOf(x);
+if(has(k)||!k||["__proto__","constructor","prototype"].includes(k))return;
+if(!Object.hasOwn(data.basket,k))data.basket[k]={qty:[],done:false};
+let qty=x.split(":").slice(1).join(":").trim();
+if(qty)data.basket[k].qty.push(m>1?m+" × "+qty:qty);
+}
+function addRecipe(i){
+ingredients(recipes()[i]).forEach(x=>putItem(x,data.servings));save();alert("Liste de courses mise à jour.");
+}
+function planBasket(){
+if(Object.keys(data.basket).length&&!confirm("Remplacer la liste actuelle par celle des menus ?"))return;
+data.basket={};
+data.plan.forEach(i=>ingredients(recipes()[i]).forEach(x=>putItem(x,data.servings)));
+save();show("shop");
+}
+function addItem(){
+let x=document.getElementById("item").value.trim();
+if(x)putItem(x);save();show("shop");
+}
+function toggleItem(i){
+let k=Object.keys(data.basket)[i];data.basket[k].done=!data.basket[k].done;save();
+}
+function deleteItem(i){
+delete data.basket[Object.keys(data.basket)[i]];save();show("shop");
+}
+function clearBasket(){
+if(confirm("Vider la liste ?")){data.basket={};save();show("shop")}
+}
+function searchItem(i){
+let k=Object.keys(data.basket)[i];show("prices");document.getElementById("query").value=k;searchPrices();
+}
+
+const API="https://prices.openfoodfacts.org/api/v1";
+const shops=["Lidl","Leclerc","Aldi","Carrefour","Auchan","Intermarché"];
+const cities=["mulhouse","illzach","kingersheim","wittenheim","riedisheim","rixheim","pfastatt","lutterbach","morschwiller-le-bas","sausheim","brunstatt","didenheim","richwiller","pulversheim","rischwiller","baldersheim"];
+let found=[];
+let estimate=[];
+let busy=false;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function getJSON(url){
+let response=await fetch(url,{signal:AbortSignal.timeout(20000)});
+if(!response.ok)throw Error("HTTP "+response.status);
+return response.json();
+}
+function rows(j){
+return Array.isArray(j)?j:(j.items||j.results||[]);
+}
+function localShop(p){
+let l=p.location||{};
+let city=norm(l.osm_address_city||l.osm_city||l.city||"");
+let label=[l.osm_name,l.osm_display_name,l.name,l.display_name].filter(Boolean).join(" ");
+let local=cities.some(c=>city===c||city.startsWith(c+" ")||norm(label).includes(c));
+if(!local)return null;
+let shop=shops.find(s=>norm(label).includes(norm(s)));
+return shop?{shop,label:label||shop}:null;
+}
+async function searchPrices(){
+if(busy)return;
+let q=document.getElementById("query").value.trim();
+if(!q)return;
+let out=document.getElementById("results");
+let btn=document.getElementById("searchBtn");
+busy=true;btn.disabled=true;
+out.innerHTML="<div class='card'>Recherche des relevés disponibles…</div>";
+found=[];
+try{
+let codes=[];
+if(/^\d{8,14}$/.test(q)){codes=[q]}
+else{
+let url="https://fr.openfoodfacts.org/cgi/search.pl?search_terms="+encodeURIComponent(q)+"&search_simple=1&action=process&json=1&page_size=8&fields=code,product_name,quantity";
+let products=await getJSON(url);
+codes=(products.products||[]).filter(p=>p.code).map(p=>p.code);
+}
+for(let code of [...new Set(codes)].slice(0,8)){
+await pause(650);
+let j=await getJSON(API+"/prices?product_code="+encodeURIComponent(code)+"&size=100");
+for(let p of rows(j)){
+let l=localShop(p);
+if(!l||p.currency!=="EUR"||p.price==null||p.price_is_discounted)continue;
+let price=Number(p.price);
+if(!Number.isFinite(price)||price<0)continue;
+found.push({shop:l.shop,store:l.label,price,date:p.date||"Date inconnue",name:p.product_name||p.product?.product_name||q,quantity:p.product?.quantity||"Format non précisé",unit:p.price_per||"",code:p.product_code||code});
+}
+}
+found.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+let unique=new Map();
+for(let p of found){
+let key=p.shop+"|"+p.store+"|"+p.code+"|"+p.unit;
+if(!unique.has(key))unique.set(key,p);
+}
+found=[...unique.values()].slice(0,40);
+if(!found.length){
+out.innerHTML="<div class='card'><h3>Aucun prix local trouvé</h3><p>Essaie un autre nom ou un code-barres précis. La base ne couvre pas tous les magasins.</p></div>";
+}else{
+out.innerHTML=found.map((p,i)=>`<div class="card"><h3>${safe(p.shop)}</h3><p>${safe(p.name)} · ${safe(p.quantity)}</p><div class="price">${money(p.price)} ${safe(p.unit)}</div><small>${safe(p.store)}<br>Relevé : ${safe(p.date)}</small><p><button onclick="selectPrice(${i})">Ajouter au panier estimé</button></p></div>`).join("");
+}
+}catch(e){
+out.innerHTML="<div class='card'><h3>Recherche indisponible</h3><p>La connexion à la base de prix a échoué. Réessaie plus tard ou consulte Open Prices directement.</p></div>";
+}finally{busy=false;btn.disabled=false}
+}
+function selectPrice(i){
+let p=found[i];
+if(!p)return;
+let qty=Number(prompt("Nombre de paquets ou quantité dans l'unité affichée :", "1"));
+if(!Number.isFinite(qty)||qty<=0)return;
+estimate.push({...p,qty});renderEstimate();
+}
+function renderEstimate(){
+let el=document.getElementById("estimate");
+if(!el)return;
+let total=estimate.reduce((a,p)=>a+p.price*p.qty,0);
+el.innerHTML=estimate.map((p,i)=>`<p>${safe(p.name)} · ${safe(p.shop)} × ${p.qty} : ${money(p.price*p.qty)} <button class="light" onclick="removeEstimate(${i})">×</button></p>`).join("")+`<div class="price">${money(total)}</div><p>Budget après ce panier : ${money(data.budget-data.spent-total)}</p><small>Total des produits sélectionnés uniquement. Ce panier peut mélanger plusieurs magasins et ne constitue pas un devis complet.</small>`;
+}
+function removeEstimate(i){estimate.splice(i,1);renderEstimate()}
+function resetEstimate(){estimate=[];renderEstimate()}
 show("home");
 </script>
 </body>
 </html>
+
